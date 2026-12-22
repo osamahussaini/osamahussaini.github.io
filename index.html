@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syed Osama Hussaini</title>
+<meta name="claude:search" content="Personal portfolio website of a mechanical engineer and M.Sc. student, styled as an engineering blueprint. An animated technical drawing of meshing gears opens the page; tabs open sheets for experience, projects, skills, education and contact, with a bill-of-materials skills table and project cards like drawing sheets. Also: engineering portfolio, online resume, blueprint homepage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f3b78%27/%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.4%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27/%3E%3Cpath d=%27M16 3v5M16 24v5M3 16h5M24 16h5M6.8 6.8l3.5 3.5M21.7 21.7l3.5 3.5M6.8 25.2l3.5-3.5M21.7 10.3l3.5-3.5%27/%3E%3C/g%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%272.5%27 fill=%27%23ff6b4a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bp:#0f3b78;--bp2:#0a2c5c;--deep:#071f42;--line:rgba(255,255,255,.85);--faint:rgba(255,255,255,.14);--grid:rgba(255,255,255,.07);--ink:#f4f8ff;--mute:#b9cbe6;--red:#ff6b4a;--paper:#f3f1ea;--pink:#1d2733}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bp2);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,84px);font-weight:700}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.gridbg{background-color:var(--bp);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,90px) 40px;border-bottom:2px solid var(--line)}
+.kicker{color:var(--mute);font-size:18px;margin-bottom:14px}
+.role{font-family:"Barlow Condensed",sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--ink);margin:16px 0 18px}
+.role span{color:var(--red)}
+.lead{color:#dfe8f6;max-width:56ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:2px solid var(--line);text-decoration:none;font-weight:600;background:transparent;color:var(--ink);font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bp2);border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.draw{position:relative}
+.draw svg{width:100%;height:auto;overflow:visible}
+.portrait{position:absolute;right:0;top:0;width:28%;aspect-ratio:9/10;border:2px solid var(--line);background:var(--deep);overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.portrait b{position:absolute;left:0;right:0;bottom:0;background:var(--bp2);font:600 13px/1.6 "Barlow Condensed",sans-serif;padding:2px 8px;border-top:2px solid var(--line)}
+.coord{position:absolute;left:0;bottom:-6px;font:500 13px "Barlow Condensed",sans-serif;color:var(--mute)}
+.stroke{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+.spin.rev{animation-direction:reverse;animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade{opacity:0;animation:fade .8s ease forwards}
+@keyframes fade{to{opacity:1}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line);background:var(--deep)}
+.fig{padding:22px 20px;border-right:1px solid var(--faint)}
+.fig:last-child{border-right:0}
+.fig b{display:block;font:700 clamp(34px,4.4vw,54px)/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.fig span{font-size:15px;color:var(--mute);line-height:1.35;display:block;margin-top:6px}
+
+/* tabs */
+.tabsbar{position:sticky;top:0;z-index:10;background:var(--bp2);border-bottom:2px solid var(--line)}
+.tabs{display:flex;overflow-x:auto;gap:0;position:relative}
+.ind{position:absolute;bottom:0;left:0;height:4px;background:var(--red);width:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tab{flex:none;min-height:56px;padding:0 22px;background:transparent;border:0;border-right:1px solid var(--faint);color:var(--mute);font:600 19px "Barlow Condensed",sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;position:relative}
+.tab small{font:500 12px Barlow,sans-serif;color:var(--mute);opacity:.8}
+.tab[aria-selected=true]{color:#fff;background:var(--bp)}
+.tab:hover{color:#fff}
+.sheet{display:none;padding-block:clamp(36px,5vw,70px);position:relative}
+.sheet.on{display:block}
+.sheet.on.fwd{animation:inR .7s cubic-bezier(.2,.8,.2,1)}
+.sheet.on.back{animation:inL .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{clip-path:inset(0 0 0 100%);transform:translateX(70px)}to{clip-path:inset(0);transform:none}}
+@keyframes inL{from{clip-path:inset(0 100% 0 0);transform:translateX(-70px)}to{clip-path:inset(0);transform:none}}
+.sheet.on::before{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--red);pointer-events:none;z-index:2}
+.sheet.on.fwd::before{animation:scanL .7s cubic-bezier(.2,.8,.2,1) forwards}
+.sheet.on.back::before{animation:scanR .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes scanL{from{left:100%;opacity:1}to{left:0;opacity:0}}
+@keyframes scanR{from{left:0;opacity:1}to{left:100%;opacity:0}}
+.sheet:not(.fwd):not(.back)::before{display:none}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--faint);padding-bottom:14px;margin-bottom:30px}
+.dwg{font:500 14px "Barlow Condensed",sans-serif;color:var(--mute);border:1px solid var(--faint);padding:4px 10px}
+/* per-sheet entrances */
+.sheet.on .tl::before{animation:grow 1s .2s cubic-bezier(.3,.7,.2,1) both;transform-origin:top}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.sheet.on .job{animation:drop .55s calc(.3s + var(--i)*.12s) cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+.sheet.on .card{animation:flip .6s calc(.25s + var(--i)*.05s) cubic-bezier(.2,.8,.2,1) both;transform-origin:top center}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(-75deg)}to{opacity:1;transform:none}}
+.sheet.on .feat{animation:drop .6s .2s ease backwards}
+.sheet.on .bom tbody tr{animation:type .4s calc(.3s + var(--i)*.1s) ease backwards}
+@keyframes type{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.sheet.on .certs li{animation:type .4s calc(.5s + var(--i)*.07s) ease backwards}
+.sheet.on .tb{animation:box .7s calc(.25s + var(--i)*.15s) ease backwards}
+@keyframes box{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.sheet.on .tb>*{animation:fadeIn .5s calc(.7s + var(--i)*.15s) backwards}
+.sheet.on .lang{animation:drop .5s calc(.9s + var(--i)*.1s) backwards}
+.sheet.on .stamp div{animation:fadeIn .4s calc(.3s + var(--i)*.06s) backwards}
+.sheet.on .big{animation:type .5s .3s backwards}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* experience: paper sheet */
+.paper{background:var(--paper);color:var(--pink);background-image:linear-gradient(rgba(15,59,120,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,59,120,.07) 1px,transparent 1px);background-size:24px 24px}
+.paper .head{border-color:rgba(15,59,120,.25)}
+.paper .dwg{color:#4a5a70;border-color:rgba(15,59,120,.3)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;border-left:2px dashed var(--bp)}
+.job{position:relative;background:#fff;border:1.5px solid #1d2733;padding:18px 20px;margin-bottom:18px;box-shadow:6px 6px 0 rgba(15,59,120,.18)}
+.job::before{content:"";position:absolute;left:-32px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--red)}
+.job .when{font:600 15px "Barlow Condensed",sans-serif;color:var(--red)}
+.job .org{color:#4a5a70;margin:2px 0 8px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:3px 0}
+
+/* projects */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:40px;border:2px solid var(--line);padding:clamp(18px,3vw,32px);background:rgba(7,31,66,.55)}
+.tag{display:inline-block;font:600 15px "Barlow Condensed",sans-serif;color:var(--red);margin-bottom:8px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.kv div{border-top:2px solid var(--red);padding-top:8px}
+.kv b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.kv span{font-size:14px;color:var(--mute)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 16px "Barlow Condensed",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bp2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;border:1.5px solid var(--line);background:var(--bp2);padding:18px 18px 46px;transition:transform .25s,box-shadow .25s,background .25s}
+.card:hover,.card:focus-visible{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red);background:var(--bp)}
+.card .no{font:500 13px "Barlow Condensed",sans-serif;color:var(--mute);display:flex;justify-content:space-between}
+.card h3{margin:8px 0}
+.card p{font-size:15px;color:#d5e1f2;margin:0}
+.card .tools{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--faint);padding:8px 18px;font:600 14px "Barlow Condensed",sans-serif;color:var(--red)}
+.card{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.card .open{position:absolute;right:14px;bottom:8px;font:600 14px "Barlow Condensed",sans-serif;color:var(--ink)}
+.card.hide{display:none}
+dialog{border:2px solid var(--line);background:var(--bp);color:var(--ink);padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 40px);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+dialog::backdrop{background:rgba(4,16,36,.75)}
+dialog[open]{animation:zoom .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoom{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.dlg{padding:clamp(20px,4vw,34px)}
+.dlg .top{display:flex;justify-content:space-between;gap:12px;align-items:start;border-bottom:1px solid var(--faint);padding-bottom:12px;margin-bottom:16px}
+.dlg h3{font-size:clamp(26px,4vw,36px)}
+.x{min-width:44px;min-height:44px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.x:hover{background:var(--red);border-color:var(--red)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);margin-top:20px}
+.meta div{padding:10px 12px;border-right:1px solid var(--faint)}
+.meta div:last-child{border-right:0}
+.meta span{display:block;font:500 12px "Barlow Condensed",sans-serif;color:var(--mute)}
+.meta b{font:600 17px "Barlow Condensed",sans-serif}
+.pubs{margin-top:34px;border-top:1px solid var(--faint);padding-top:20px}
+.pubs ul{padding-left:20px;margin:8px 0 0}
+
+/* skills: BOM */
+.scroll{overflow-x:auto}
+table.bom{width:100%;border-collapse:collapse;border:2px solid var(--line);font-size:16px}
+.bom th,.bom td{border:1px solid var(--faint);padding:12px 14px;text-align:left;vertical-align:top}
+.bom th{font:600 16px "Barlow Condensed",sans-serif;background:var(--deep);color:var(--mute)}
+.bom td:first-child{font:600 16px "Barlow Condensed",sans-serif;color:var(--red);width:60px}
+.bom td:nth-child(2){font-weight:600;width:170px}
+.bom tr:hover td{background:rgba(255,255,255,.04)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px)}
+.certs{list-style:none;padding:0;margin:0}
+.certs li{border-bottom:1px dashed var(--faint);padding:10px 0 10px 26px;position:relative}
+.certs li::before{content:"";position:absolute;left:0;top:16px;width:12px;height:12px;border:2px solid var(--red);transform:rotate(45deg)}
+
+/* education: title block */
+.tblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line)}
+.tb{padding:20px;border-right:1px solid var(--faint)}
+.tb:last-child{border-right:0}
+.tb .lab{font:500 14px "Barlow Condensed",sans-serif;color:var(--mute)}
+.tb h3{margin:6px 0 8px}
+.tb p{color:#d5e1f2;font-size:15px;margin:2px 0}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.lang{border:1.5px solid var(--line);padding:16px}
+.lang b{font:700 26px "Barlow Condensed",sans-serif;color:var(--red);display:block}
+.lang span{font-size:15px;color:var(--mute)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:stretch}
+.big{display:block;font:600 clamp(24px,3.4vw,40px)/1.15 "Barlow Condensed",sans-serif;text-decoration:none;overflow-wrap:anywhere;margin:10px 0;border-bottom:2px solid transparent;width:fit-content;max-width:100%}
+.big:hover{border-color:var(--red)}
+.stamp{border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stamp div{padding:10px 12px;border-bottom:1px solid var(--faint);border-right:1px solid var(--faint)}
+.stamp div:nth-child(2n){border-right:0}
+.stamp .lab{display:block;font:500 12px "Barlow Condensed",sans-serif;color:var(--mute)}
+.stamp b{font:600 17px "Barlow Condensed",sans-serif}
+footer{border-top:2px solid var(--line);padding-block:18px;color:var(--mute);font-size:14px;background:var(--bp2)}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.feat,.two,.contact{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(2){border-right:0}.fig:nth-child(-n+2){border-bottom:1px solid var(--faint)}.tblock{grid-template-columns:minmax(0,1fr)}.tb{border-right:0;border-bottom:1px solid var(--faint)}.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.meta div{border-right:0;border-bottom:1px solid var(--faint)}.cards{grid-template-columns:minmax(0,1fr)}.tab{padding:0 14px;font-size:17px}.tab small{display:none}.kv b{font-size:24px}.bom td:nth-child(2){width:auto}.bom th:first-child,.bom td:first-child{display:none}.portrait{width:34%}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.stroke{stroke-dashoffset:0}.fade{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="gridbg pad"><div class="wrap hero">
+ <div class="fade" style="animation-delay:.2s">
+  <div class="kicker">Mechanical engineer · Stuttgart, Germany</div>
+  <h1>Syed Osama<br>Hussaini</h1>
+  <p class="role">Design <span>·</span> Simulation <span>·</span> Manufacturing</p>
+  <p class="lead">M.Sc. student in Fundamentals and Applications of Mechanical Engineering (FAME) at the University of Stuttgart, with a B.Sc. in Mechanical Engineering from GIKI (CGPA 3.64/4.00). I design in CATIA and SolidWorks, simulate in ANSYS and COMSOL, and have worked in a car assembly plant, on an oil rig, in a shipyard and on HVAC sites.</p>
+  <p class="lead">Looking for a working student position or internship in the Stuttgart area.</p>
+  <div class="btns"><a class="btn main" href="mailto:syedosamahussaini.2003@gmail.com">Email me</a><button class="btn" type="button" data-go="projects">See my projects</button><a class="btn" href="https://www.linkedin.com/in/syed-osama-hussaini" target="_blank" rel="noopener">LinkedIn</a></div>
+ </div>
+ <div class="draw" id="draw">
+  <svg viewBox="0 -150 600 620" role="img" aria-label="Technical drawing of two meshing spur gears with dimensions">
+   <g fill="none" stroke="var(--line)" stroke-width="1.6">
+    <g class="spin" id="g1"></g>
+    <g class="spin rev" id="g2"></g>
+    <!-- centre lines -->
+    <g stroke="var(--red)" stroke-width="1" stroke-dasharray="14 4 3 4">
+     <line x1="60" y1="270" x2="560" y2="270"/><line x1="200" y1="110" x2="200" y2="430"/><line x1="418" y1="170" x2="418" y2="370"/>
+    </g>
+    <!-- dimensions -->
+    <g stroke-width="1" class="stroke" style="--len:900">
+     <path d="M200 400 V450 M418 400 V450 M200 440 H418"/>
+     <path d="M200 440 l10 -4 v8 z M418 440 l-10 -4 v8 z" fill="var(--line)"/>
+     <path d="M70 130 V410 M58 130 H120 M58 410 H120"/>
+     <path d="M70 130 l-4 10 h8 z M70 410 l-4 -10 h8 z" fill="var(--line)"/>
+    </g>
+   </g>
+   <g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-size="16" fill="var(--ink)" class="fade" style="animation-delay:1.4s">
+    <text x="282" y="432">a = 218</text>
+    <text x="40" y="278" transform="rotate(-90 40 278)">Ø 280</text>
+    <text x="470" y="160">z₂ = 20</text>
+    <text x="250" y="110">z₁ = 30</text>
+    <text x="318" y="330" fill="var(--red)">pitch point</text>
+   </g>
+  </svg>
+  <div class="portrait fade" style="animation-delay:.9s"><img src="photo.jpg" alt="Portrait of Syed Osama Hussaini"><b>S. O. Hussaini</b></div>
+  <div class="coord" id="coord">x 000.0 · y 000.0 mm</div>
+ </div>
+</div></header>
+
+<section class="figs" aria-label="Key figures">
+ <div class="fig"><b data-n="3.64" data-d="2">3.64</b><span>CGPA out of 4.00 at GIKI (German grade 1.5)</span></div>
+ <div class="fig"><b data-n="6" data-s="×">6×</b><span>Dean's Honor Roll</span></div>
+ <div class="fig"><b data-n="1" data-s="st">1st</b><span>Place, final-year projects, Mechanical Department, Open House 2026</span></div>
+ <div class="fig"><b data-n="5">5</b><span>Industry placements: automotive, oil &amp; gas, shipyard, HVAC</span></div>
+</section>
+
+<nav class="tabsbar pad" aria-label="Sections"><div class="wrap tabs" role="tablist">
+ <button class="tab" role="tab" id="t-experience" data-tab="experience" aria-selected="true">Experience <small>sheet 1</small></button>
+ <button class="tab" role="tab" id="t-projects" data-tab="projects" aria-selected="false">Projects <small>sheet 2</small></button>
+ <button class="tab" role="tab" id="t-skills" data-tab="skills" aria-selected="false">Skills <small>sheet 3</small></button>
+ <button class="tab" role="tab" id="t-education" data-tab="education" aria-selected="false">Education <small>sheet 4</small></button>
+ <button class="tab" role="tab" id="t-contact" data-tab="contact" aria-selected="false">Contact <small>sheet 5</small></button>
+ <span class="ind" id="ind"></span>
+</div></nav>
+
+<main>
+<section class="sheet on paper pad" id="experience" role="tabpanel" aria-labelledby="t-experience"><div class="wrap">
+ <div class="head"><h2>Experience</h2><span class="dwg">Sheet 1 of 5 · work and internships</span></div>
+ <div class="tl" id="jobs"></div>
+</div></section>
+
+<section class="sheet gridbg pad" id="projects" role="tabpanel" aria-labelledby="t-projects"><div class="wrap">
+ <div class="head"><h2>Projects</h2><span class="dwg">Sheet 2 of 5 · selected projects, 2023–2026</span></div>
+ <div class="feat">
+  <div>
+   <span class="tag">Final-year project · 2026 · 1st place</span>
+   <h3 style="font-size:clamp(26px,3vw,34px)">FLEX-SENS: a flexible tactile sensor with nanoparticle-filled silicone</h3>
+   <p style="margin-top:12px">A coplanar capacitive touch sensor on a PET film, with printed silver-ink electrodes and an RTV silicone–ZnO dielectric (5–20 vol%). A 555 timer circuit and an Arduino read the signal, Python logs it, and machine-learning models predict the load and its position.</p>
+   <div class="kv"><div><b>0.98</b><span>Cross-validated R² for load</span></div><div><b>31,000+</b><span>Readings, 100–1,000 g</span></div><div><b>15</b><span>Printed electrodes, 38 × 22 mm</span></div></div>
+   <p style="font-size:15px;color:var(--mute);margin:0">Team project with Muhammad Shoaib, advisor Prof. Dr. Khalid Rehman. My part: CAD modelling and the COMSOL Multiphysics simulation.</p>
+  </div>
+  <svg viewBox="0 0 520 360" role="img" aria-label="Exploded drawing of the sensor layers: silicone–ZnO layer, silver electrodes and PET film" style="width:100%;height:auto">
+   <g fill="none" stroke="var(--line)" stroke-width="1.5">
+    <polygon points="70,250 330,300 470,230 210,185"/><polygon points="70,250 330,300 330,312 70,262"/><polygon points="330,300 470,230 470,242 330,312"/>
+    <g stroke="var(--red)"><polygon points="110,236 330,278 342,272 122,230"/><polygon points="132,226 352,268 364,262 144,220"/><polygon points="154,216 374,258 386,252 166,210"/><polygon points="176,206 396,248 408,242 188,200"/><polygon points="198,196 418,238 430,232 210,190"/></g>
+    <polygon points="70,150 330,200 470,130 210,85"/><polygon points="70,150 330,200 330,218 70,168"/><polygon points="330,200 470,130 470,148 330,218"/>
+    <g stroke-dasharray="4 4" stroke-width="1"><line x1="70" y1="168" x2="70" y2="250"/><line x1="330" y1="218" x2="330" y2="300"/><line x1="470" y1="148" x2="470" y2="230"/></g>
+    <path d="M300 18 V72" stroke-width="2.5"/><path d="M300 80 l-7 -12 h14 z" fill="var(--line)"/>
+   </g>
+   <g fill="var(--ink)"><circle cx="160" cy="140" r="2.2"/><circle cx="210" cy="128" r="2"/><circle cx="250" cy="150" r="2.2"/><circle cx="300" cy="138" r="2"/><circle cx="345" cy="160" r="2.2"/><circle cx="380" cy="135" r="2"/><circle cx="230" cy="108" r="2"/><circle cx="320" cy="112" r="2"/></g>
+   <g font-family="Barlow Condensed,sans-serif" font-size="16" fill="var(--ink)"><text x="312" y="30">F (100–1,000 g)</text><text x="12" y="120">Silicone + ZnO</text><text x="12" y="205" fill="var(--red)">Ag electrodes</text><text x="12" y="290">PET film</text></g>
+  </svg>
+ </div>
+ <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+ <div class="cards" id="cards"></div>
+ <div class="pubs"><h3>Publications</h3><ul>
+  <li>Co-author, “Advancements in Carbon Capture, Utilization and Storage Technologies”, submitted to the Chinese Journal of Chemical Engineering (2026).</li>
+  <li>“Design and Development of a Tactile Sensor for Robotic Applications”, in preparation.</li></ul></div>
+</div></section>
+
+<section class="sheet gridbg pad" id="skills" role="tabpanel" aria-labelledby="t-skills"><div class="wrap">
+ <div class="head"><h2>Skills</h2><span class="dwg">Sheet 3 of 5 · bill of materials</span></div>
+ <div class="two">
+  <div class="scroll"><table class="bom"><thead><tr><th>Item</th><th>Area</th><th>Tools and methods</th></tr></thead><tbody id="bom"></tbody></table></div>
+  <div><h3 style="margin-bottom:10px">Certificates</h3><ul class="certs" id="certs"></ul></div>
+ </div>
+</div></section>
+
+<section class="sheet gridbg pad" id="education" role="tabpanel" aria-labelledby="t-education"><div class="wrap">
+ <div class="head"><h2>Education</h2><span class="dwg">Sheet 4 of 5 · title block</span></div>
+ <div class="tblock">
+  <div class="tb"><div class="lab">Since 10/2026 · current</div><h3>M.Sc. Fundamentals and Applications of Mechanical Engineering (FAME)</h3><p>University of Stuttgart, Germany</p></div>
+  <div class="tb"><div class="lab">2022 – 2026</div><h3>B.Sc. Mechanical Engineering</h3><p>Ghulam Ishaq Khan Institute (GIKI), Pakistan</p><p>CGPA 3.64/4.00 · 6× Dean's Honor Roll</p><p>A grades in Design of Machine Elements, Fluid Mechanics, Theory of Machines, HVAC</p></div>
+  <div class="tb"><div class="lab">2020 – 2022</div><h3>Cambridge A Levels</h3><p>WHALES College, Karachi</p><p>Mathematics A*, Physics A*, Chemistry A*</p></div>
+ </div>
+ <div class="langs">
+  <div class="lang"><b>English C1</b><span>IELTS Academic 7.0; studies taught in English</span></div>
+  <div class="lang"><b>German A2</b><span>Course at the University of Stuttgart, exam February 2027, working towards B1</span></div>
+  <div class="lang"><b>Urdu</b><span>Native</span></div>
+  <div class="lang"><b>PEC</b><span>Registered Mechanical Engineer, Pakistan Engineering Council</span></div>
+ </div>
+ <p style="margin-top:24px;color:var(--mute)">Team Foxtrot, autonomous UAV team at GIKI (2023–2025): head of the documentation sub-team for national and international competitions, guiding junior members.</p>
+</div></section>
+
+<section class="sheet gridbg pad" id="contact" role="tabpanel" aria-labelledby="t-contact"><div class="wrap">
+ <div class="head"><h2>Contact</h2><span class="dwg">Sheet 5 of 5</span></div>
+ <div class="contact">
+  <div>
+   <p style="font-size:19px">Open to working student roles and internships in design, simulation, manufacturing and production engineering.</p>
+   <a class="big" href="mailto:syedosamahussaini.2003@gmail.com">syedosamahussaini.2003@gmail.com</a>
+   <a class="big" href="https://www.linkedin.com/in/syed-osama-hussaini" target="_blank" rel="noopener">linkedin.com/in/syed-osama-hussaini</a>
+  </div>
+  <div class="stamp">
+   <div><span class="lab">Name</span><b>Syed Osama Hussaini</b></div><div><span class="lab">Location</span><b>Stuttgart-Vaihingen</b></div>
+   <div><span class="lab">Field</span><b>Mechanical engineering</b></div><div><span class="lab">Looking for</span><b>Working student, internship</b></div>
+   <div><span class="lab">Languages</span><b>English, German (A2), Urdu</b></div><div><span class="lab">Drawing no.</span><b>SOH-2026</b></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg"><div class="top"><div><div class="tag" id="dno"></div><h3 id="dt"></h3></div><button class="x" type="button" id="dx" aria-label="Close">×</button></div><p id="dd"></p><p id="dm" style="color:var(--mute)"></p><div class="meta"><div><span>Year</span><b id="dy"></b></div><div><span>Area</span><b id="dc"></b></div><div><span>Tools</span><b id="dtl"></b></div></div></div></dialog>
+<footer class="pad"><div class="wrap">© 2026 Syed Osama Hussaini · Stuttgart, Germany</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+function gear(g,cx,cy,r,z){
+ const ro=r+9,ri=r-11,pts=[];
+ for(let i=0;i<z;i++){const a=i*2*Math.PI/z,s=Math.PI/z;
+  [[ri,a-s*.55],[ro,a-s*.28],[ro,a+s*.28],[ri,a+s*.55]].forEach(([rr,t])=>pts.push((cx+rr*Math.cos(t)).toFixed(1)+','+(cy+rr*Math.sin(t)).toFixed(1)));}
+ const len=Math.round(2*Math.PI*ro*1.6);
+ g.innerHTML=`<polygon class="stroke" style="--len:${len}" points="${pts.join(' ')}"/>`+
+ `<circle cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="10 4 2 4" stroke-width="1" opacity=".6"/>`+
+ `<circle class="stroke" style="--len:${Math.round(2*Math.PI*r*.35)}" cx="${cx}" cy="${cy}" r="${r*.35}"/>`+
+ `<circle cx="${cx}" cy="${cy}" r="${r*.12}"/>`+
+ [0,1,2,3,4,5].map(k=>{const t=k*Math.PI/3;return `<circle cx="${(cx+r*.62*Math.cos(t)).toFixed(1)}" cy="${(cy+r*.62*Math.sin(t)).toFixed(1)}" r="${(r*.1).toFixed(1)}"/>`}).join('');
+}
+gear(document.getElementById('g1'),200,270,130,30);
+gear(document.getElementById('g2'),418,270,86,20);
+
+const draw=document.getElementById('draw'),coord=document.getElementById('coord');
+draw.addEventListener('pointermove',e=>{const b=draw.getBoundingClientRect();coord.textContent=`x ${((e.clientX-b.left)/b.width*600).toFixed(1).padStart(5,'0')} · y ${((e.clientY-b.top)/b.height*620).toFixed(1).padStart(5,'0')} mm`});
+
+const jobs=[
+ ["08/2026 – 10/2026","Trainee Engineer – Production Engineering (Assembly)","Indus Motor Company Ltd (Toyota), Karachi",["Worked in the production engineering team of a car assembly plant","Prepared equipment specification sheets for assembly-line tooling and compared vendor quotations","Prepared daily work schedules, weekly reports and progress presentations; coordinated with the shop floor and contractors"]],
+ ["07/2026 – 08/2026","Mechanical Engineering Intern (6-week programme)","Pakistan State Oil (PSO), Karachi",["Technical evaluation and procurement work for aboveground storage tanks to API 650","Helped prepare tender specifications for external floating roof and aluminium dome tanks"]],
+ ["08/2025 · 4 weeks","Intern","Karachi Shipyard & Engineering Works, Karachi",["Machine shop, ship repair and block fabrication: valves, hydraulics, CNC and nesting, welding, preventive maintenance"]],
+ ["06/2025 – 07/2025","Intern – Drilling Rig","Mari Energies, Rig-04, Daharki",["Daily work on an active rig: drawworks, top drive, mud systems and BOP","Worked under permit-to-work and lockout-tagout rules; followed the material flow in SAP from work order to goods receipt"]],
+ ["07/2024 – 08/2024","HVAC Intern (6 weeks)","Paragon Constructors, “The Views” high-rise, Karachi",["Checked and documented HVAC equipment on site: VRF/VRV units, dampers and pumps, QA/QC and commissioning"]]
+];
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<div class="job" style="--i:${i}"><div class="when">${j[0]}</div><h3>${j[1]}</h3><div class="org">${j[2]}</div><ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
+
+const P=[
+ ["2025","Flux weakening of an induction motor","Led a team of six: motor design and the full ANSYS Maxwell simulation set-up.","ANSYS Maxwell","Simulation","Course project for Electric Machines and Drives (ME-403), December 2025. Flux weakening was studied by switching the stator winding connection. My part: the motor design and setting up the simulation, including boundary conditions and parameters."],
+ ["2025","CFD of a bio-inspired VTOL airfoil","Airfoil based on the peregrine falcon wing, k-ω SST turbulence model.","ANSYS Fluent","Simulation"],
+ ["2026","Crankshaft FEA: aluminium vs Ti-6Al-4V","Multi-physics finite element study comparing two materials for an aircraft crankshaft.","ANSYS Mechanical","Simulation"],
+ ["2024","Non-linear contact analysis of a spur gear set","CAD model, contact stress and deformation, plus G-code for 3D printing and CNC.","SolidWorks · ANSYS","Design","Non-linear contact FEA of a spur gear assembly: stress distribution, total deformation and contact pressure. The same CAD model was used to generate G-code for 3D printing and CNC machining."],
+ ["2025","Topology optimisation of an aircraft bracket","Weight-reduced Ti-6Al-4V bracket by topology optimisation.","ANSYS","Design"],
+ ["2024","Statically indeterminate shaft under torsion","Analytical twist angle 1.09° vs FEA 1.0935°, a 0.32% difference.","ANSYS","Design","A solid–hollow shaft fixed at both ends under torsion. The hand calculation was checked against an ANSYS finite element model, and the two agreed within 0.32%."],
+ ["2024","Stair-climbing robot","Group project. My part: the SolidWorks CAD, 3D printing and assembly.","SolidWorks · Cura","Design"],
+ ["2024","Design and manufacturing of a crankshaft","From CAD model to a manufactured part.","CAD · machining","Design"],
+ ["2024","Design of a conveyor belt system","Mechanical design of a belt conveyor.","CAD","Design"],
+ ["2025","Heating and cooling load analysis","Load calculation for the Centaurus Complex building.","Carrier HAP","Energy"],
+ ["2026","2 MW diesel engine power plant","Design of a diesel power plant.","MATLAB · EES","Energy"],
+ ["2025","Double pipe heat exchanger geometry","Numerical study of heat exchanger geometry.","COMSOL","Energy"],
+ ["2024","Exergy analysis of a 10 kW solar ORC","Organic Rankine cycle: about 5% efficiency gain.","EES","Energy","Exergy analysis of a 10 kW solar-powered organic Rankine cycle. Result: about 5% higher efficiency and about 3% less waste-heat loss."],
+ ["2023","Sahiwal coal power plant analysis","Economic and environmental analysis.","Report","Energy"],
+ ["2025","Dual-axis solar tracker","LDR feedback, up to 40% more energy than a fixed panel. My part: the Arduino control.","Arduino","Electronics"],
+ ["2025","Conveyor fault diagnosis with ML","Fault detection from acoustic beat vibration.","Python","Electronics"],
+ ["2024","Aircraft position, velocity and climb angle","Measurement by radar.","Radar","Electronics"],
+ ["2024","Contact angle of fluids on paper","Experimental study.","Lab experiment","Energy"]
+];
+const cats=["All","Simulation","Design","Energy","Electronics"];
+const fl=document.getElementById('filters'),cards=document.getElementById('cards');
+fl.innerHTML=cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="${i==0}" data-c="${c}">${c}</button>`).join('');
+cards.innerHTML=P.map((p,i)=>`<button type="button" class="card" style="--i:${i}" data-k="${i}" data-c="${p[4]}"><div class="no"><span>DWG ${String(i+2).padStart(2,'0')}</span><span>${p[0]}</span></div><h3>${p[1]}</h3><p>${p[2]}</p><div class="tools">${p[3]}</div><span class="open">Open ↗</span></button>`).join('');
+const dlg=document.getElementById('dlg'),$=id=>document.getElementById(id);
+cards.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const k=+c.dataset.k,p=P[k];
+ $('dno').textContent='DWG '+String(k+2).padStart(2,'0');$('dt').textContent=p[1];$('dd').textContent=p[2];$('dm').textContent=p[5]||'';
+ $('dy').textContent=p[0];$('dc').textContent=p[4];$('dtl').textContent=p[3];
+ if(dlg.showModal)dlg.showModal();});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+fl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ fl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ cards.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='All'&&c.dataset.c!==b.dataset.c));});
+
+const bom=[["CAD","CATIA V5, SolidWorks, AutoCAD, Creo"],["Simulation","ANSYS Mechanical, Fluent and Maxwell; COMSOL Multiphysics; SimScale"],["Programming","MATLAB/Simulink, Python, Arduino, EES"],["Manufacturing","3D printing (Cura), CNC basics, machine shop work, welding exposure"],["Industry","Assembly lines, rotating equipment, pumps and valves, hydraulics, API 650 tanks, HVAC"],["Office","SAP (basic), MS Office, LaTeX, Carrier HAP"]];
+document.getElementById('bom').innerHTML=bom.map((r,i)=>`<tr style="--i:${i}"><td>${String(i+1).padStart(2,'0')}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const certs=["CATIA V5 Beginner to Advanced (Udemy, 2025)","AI for Design and Optimization (University of Michigan, 2026)","FEM: Linear, Nonlinear Analysis and Post-Processing (Coursera, 2024)","FEA for Beginners (SimScale, 2024)","IWCF Level 1, well control (2025)","IHRDC: Centrifugal Pumps; Valves and Actuators (2025)","MATLAB Onramp (MathWorks, 2023)"];
+document.getElementById('certs').innerHTML=certs.map((c,i)=>`<li style="--i:${i}">${c}</li>`).join('');
+document.querySelectorAll('.tb,.lang,.stamp div').forEach((e,i,a)=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+
+const tabs=[...document.querySelectorAll('.tab')],sheets=[...document.querySelectorAll('.sheet')],bar=document.querySelector('.tabsbar');
+const ind=document.getElementById('ind');let cur=0;
+function place(){const t=tabs[cur];ind.style.width=t.offsetWidth+'px';ind.style.transform=`translateX(${t.offsetLeft}px)`}
+function show(id,scroll,first){
+ const n=tabs.findIndex(t=>t.dataset.tab===id);if(n<0)return;
+ const dir=first?'':(n>=cur?'fwd':'back');cur=n;
+ tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));place();
+ sheets.forEach(s=>{s.classList.remove('on','fwd','back');if(s.id===id){void s.offsetWidth;s.classList.add('on');if(dir)s.classList.add(dir)}});
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ if(scroll)bar.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab,true)));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(n!==null){tabs[n].focus();show(tabs[n].dataset.tab,false)}});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go,true)));
+const h=location.hash.slice(1);show(h&&document.getElementById(h)?h:'experience',false,true);addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,n=+b.dataset.n,d=+(b.dataset.d||0),sfx=b.dataset.s||'';if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200),v=n*(1-Math.pow(1-k,3));b.textContent=(d?v.toFixed(d):Math.round(v))+sfx;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
+addEventListener('beforeprint',()=>sheets.forEach(s=>s.style.display='block'));
+}
+</script>
+</body>
+</html>
